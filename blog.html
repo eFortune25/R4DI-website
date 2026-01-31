@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blog | R4DI - Research for Development International</title>
+  <meta name="description" content="Latest news, insights, and stories from R4DI" />
+  <link rel="icon" type="image/png" href="/assets/r4d-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/src/styles.css" />
+  <style>
+    .page-content { padding-top: 120px; padding-bottom: 80px; min-height: 100vh; background: var(--gray-50); }
+    .page-container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+    .page-header { text-align: center; margin-bottom: 48px; }
+    .page-header h1 { font-size: clamp(32px, 5vw, 48px); color: var(--secondary); margin-bottom: 16px; }
+    .page-header p { color: var(--text-medium); font-size: 18px; max-width: 600px; margin: 0 auto; }
+    .back-link { display: inline-flex; align-items: center; gap: 8px; color: var(--primary); font-weight: 500; margin-bottom: 24px; }
+    .back-link:hover { text-decoration: underline; }
+    .blog-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 28px; }
+    .blog-card { background: var(--white); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow); transition: var(--transition); }
+    .blog-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+    .blog-image { width: 100%; height: 200px; object-fit: cover; }
+    .blog-content { padding: 24px; }
+    .blog-category { display: inline-block; padding: 4px 12px; background: var(--primary-light); color: var(--primary); border-radius: 50px; font-size: 12px; font-weight: 600; margin-bottom: 12px; }
+    .blog-card h3 { font-size: 20px; color: var(--secondary); margin-bottom: 12px; line-height: 1.4; }
+    .blog-card h3 a { color: inherit; }
+    .blog-card h3 a:hover { color: var(--primary); }
+    .blog-excerpt { color: var(--text-medium); line-height: 1.7; margin-bottom: 16px; font-size: 15px; }
+    .blog-meta { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--text-light); padding-top: 16px; border-top: 1px solid var(--gray-100); }
+    .blog-author { display: flex; align-items: center; gap: 8px; }
+    .author-avatar { width: 32px; height: 32px; border-radius: 50%; background: var(--primary-light); display: flex; align-items: center; justify-content: center; color: var(--primary); font-weight: 600; font-size: 14px; }
+    .read-more { display: inline-flex; align-items: center; gap: 6px; color: var(--primary); font-weight: 500; font-size: 14px; margin-top: 12px; }
+    .read-more:hover { text-decoration: underline; }
+    .featured-post { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+    .featured-post .blog-image { height: 100%; min-height: 300px; }
+    .featured-post .blog-content { display: flex; flex-direction: column; justify-content: center; padding: 40px; }
+    .featured-post h3 { font-size: 28px; }
+    .featured-badge { display: inline-block; padding: 4px 12px; background: var(--accent); color: var(--white); border-radius: 50px; font-size: 11px; font-weight: 600; text-transform: uppercase; margin-bottom: 12px; }
+    @media (max-width: 768px) { .featured-post { grid-template-columns: 1fr; } .featured-post .blog-image { min-height: 200px; } }
+  </style>
+</head>
+<body>
+  <header class="header" id="header">
+    <div class="container">
+      <nav class="nav">
+        <a href="/" class="logo"><img src="/assets/r4d-logo.jpeg" alt="R4DI" /></a>
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+        <ul class="nav-menu" id="navMenu">
+          <li><a href="/#about">About</a></li>
+          <li><a href="/#what-we-do">What We Do</a></li>
+          <li><a href="/#where-we-work">Where We Work</a></li>
+          <li><a href="/#partners">Partners</a></li>
+          <li><a href="/careers.html">Careers</a></li>
+          <li><a href="/#contact" class="nav-cta">Contact Us</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-content">
+    <div class="page-container">
+      <a href="/" class="back-link">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
+        Back to Home
+      </a>
+
+      <div class="page-header">
+        <h1>Blog</h1>
+        <p>Latest news, insights, and stories from our work across Africa in global health and community development.</p>
+      </div>
+
+      <div class="blog-grid">
+        <!-- Featured Post -->
+        <div class="blog-card featured-post">
+          <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=800&h=500&fit=crop" alt="Digital Health Innovation" class="blog-image" />
+          <div class="blog-content">
+            <span class="featured-badge">Featured</span>
+            <span class="blog-category">Digital Innovation</span>
+            <h3><a href="#">Transforming Healthcare Delivery Through Digital Innovation in Central Africa</a></h3>
+            <p class="blog-excerpt">How R4DI is leveraging cutting-edge technology to bridge healthcare gaps in underserved communities. Our new digital health initiative is revolutionizing the way health services are delivered across remote regions.</p>
+            <div class="blog-meta">
+              <div class="blog-author">
+                <div class="author-avatar">JN</div>
+                <span>Dr. Jean Nkomo</span>
+              </div>
+              <span>December 15, 2024</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Blog Post 2 -->
+        <div class="blog-card">
+          <img src="https://images.unsplash.com/photo-1584820927498-cfe5211fd8bf?w=600&h=400&fit=crop" alt="Alma Atta Clinic" class="blog-image" />
+          <div class="blog-content">
+            <span class="blog-category">Community Health</span>
+            <h3><a href="#">Alma Atta Clinic Celebrates 5 Years of Serving Vulnerable Communities</a></h3>
+            <p class="blog-excerpt">Our flagship primary health care clinic marks a significant milestone, having served over 50,000 patients in Yaounde's peripheral quarters.</p>
+            <a href="#" class="read-more">Read More <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></a>
+            <div class="blog-meta">
+              <div class="blog-author">
+                <div class="author-avatar">MA</div>
+                <span>Marie Ateba</span>
+              </div>
+              <span>November 28, 2024</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Blog Post 3 -->
+        <div class="blog-card">
+          <img src="https://images.unsplash.com/photo-1551601651-2a8555f1a136?w=600&h=400&fit=crop" alt="Healthcare Workers" class="blog-image" />
+          <div class="blog-content">
+            <span class="blog-category">Health Workforce</span>
+            <h3><a href="#">AHWI Launches New Training Program for African Healthcare Professionals</a></h3>
+            <p class="blog-excerpt">The Africa Health Workforce Initiative introduces comprehensive training and mentorship opportunities for healthcare workers across the continent.</p>
+            <a href="#" class="read-more">Read More <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></a>
+            <div class="blog-meta">
+              <div class="blog-author">
+                <div class="author-avatar">PO</div>
+                <span>Dr. Paul Ondoa</span>
+              </div>
+              <span>November 15, 2024</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Blog Post 4 -->
+        <div class="blog-card">
+          <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=600&h=400&fit=crop" alt="RESTORE Program" class="blog-image" />
+          <div class="blog-content">
+            <span class="blog-category">Humanitarian</span>
+            <h3><a href="#">RESTORE Program Expands Mental Health Services for Displaced Populations</a></h3>
+            <p class="blog-excerpt">New mental health support services now available for internally displaced persons and refugees in crisis-affected areas of Central Africa.</p>
+            <a href="#" class="read-more">Read More <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></a>
+            <div class="blog-meta">
+              <div class="blog-author">
+                <div class="author-avatar">SB</div>
+                <span>Sophie Biya</span>
+              </div>
+              <span>October 30, 2024</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Blog Post 5 -->
+        <div class="blog-card">
+          <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=600&h=400&fit=crop" alt="Policy Forum" class="blog-image" />
+          <div class="blog-content">
+            <span class="blog-category">Policy</span>
+            <h3><a href="#">R4DI Presents Research Findings at Regional Health Policy Forum</a></h3>
+            <p class="blog-excerpt">Our team shared key insights on performance-based financing and health system strengthening at the Central African Health Policy Summit.</p>
+            <a href="#" class="read-more">Read More <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></a>
+            <div class="blog-meta">
+              <div class="blog-author">
+                <div class="author-avatar">EN</div>
+                <span>Dr. Emmanuel Ngu</span>
+              </div>
+              <span>October 12, 2024</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Blog Post 6 -->
+        <div class="blog-card">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Community_Health_Worker_treats_child_%2819165929668%29.jpg/1200px-Community_Health_Worker_treats_child_%2819165929668%29.jpg" alt="Community Health Workers" class="blog-image" />
+          <div class="blog-content">
+            <span class="blog-category">RASCom</span>
+            <h3><a href="#">Training 200 New Community Health Workers in Remote Regions</a></h3>
+            <p class="blog-excerpt">The RASCom program successfully trains and deploys community health workers to improve healthcare access in hard-to-reach areas.</p>
+            <a href="#" class="read-more">Read More <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></a>
+            <div class="blog-meta">
+              <div class="blog-author">
+                <div class="author-avatar">FT</div>
+                <span>Francoise Talla</span>
+              </div>
+              <span>September 25, 2024</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Blog Post 7 -->
+        <div class="blog-card">
+          <img src="https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?w=600&h=400&fit=crop" alt="Partnership" class="blog-image" />
+          <div class="blog-content">
+            <span class="blog-category">Partnerships</span>
+            <h3><a href="#">R4DI Strengthens Partnership with WHO for Regional Health Initiatives</a></h3>
+            <p class="blog-excerpt">New collaboration agreement signed to expand evidence-based health interventions across West and Central Africa.</p>
+            <a href="#" class="read-more">Read More <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></a>
+            <div class="blog-meta">
+              <div class="blog-author">
+                <div class="author-avatar">JN</div>
+                <span>Dr. Jean Nkomo</span>
+              </div>
+              <span>September 10, 2024</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="/assets/r4d-logo.jpeg" alt="R4DI" class="footer-logo" />
+          <p>Research for Development International (R4DI) was founded in 2012 to bridge the gap between research and practical implementation.</p>
+        </div>
+        <div class="footer-links">
+          <h4>Quick Links</h4>
+          <ul><li><a href="/#about">Who We Are</a></li><li><a href="/#what-we-do">What We Do</a></li><li><a href="/#partners">Partners</a></li></ul>
+        </div>
+        <div class="footer-links">
+          <h4>Resources</h4>
+          <ul><li><a href="/publications.html">Publications</a></li><li><a href="/blog.html">Blog</a></li><li><a href="/terms-of-service.html">Terms of Service</a></li></ul>
+        </div>
+        <div class="footer-contact">
+          <h4>Contact</h4>
+          <p>Yaounde, Cameroon</p>
+          <p><a href="mailto:contact@r4dinternational.org">contact@r4dinternational.org</a></p>
+        </div>
+      </div>
+      <div class="footer-bottom"><p>Copyright 2025 R4DI - Research for Development International. All Rights Reserved.</p></div>
+    </div>
+  </footer>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
